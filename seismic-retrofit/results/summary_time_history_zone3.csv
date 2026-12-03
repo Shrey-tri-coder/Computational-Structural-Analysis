@@ -1,0 +1,5 @@
+level,config,records,mean_idr_pct,max_idr_pct,mean_roof_mm,mean_base_shear_kN
+DBE,baseline,7,0.28,0.311,21.46,178.112
+DBE,retrofit,7,0.19,0.198,14.399,203.089
+MCE,baseline,7,0.721,1.067,49.99,231.004
+MCE,retrofit,7,0.44,0.557,33.938,314.838

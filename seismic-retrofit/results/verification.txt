@@ -1,0 +1,12 @@
+=== baseline ===
+  T1: NumPy 0.5982 s | OpenSees elastic 0.5982 s | diff 0.000% | OpenSees fiber 0.5888 s
+  T2: NumPy 0.1929 s | OpenSees elastic 0.1929 s | diff 0.000% | OpenSees fiber 0.1897 s
+  T3: NumPy 0.1170 s | OpenSees elastic 0.1170 s | diff 0.000% | OpenSees fiber 0.1149 s
+  Roof disp @100 kN: NumPy 10.550 mm | OpenSees elastic 10.550 mm | diff 0.000%
+  Fiber vs gross-elastic T1: -1.6%
+=== retrofit ===
+  T1: NumPy 0.4590 s | OpenSees elastic 0.4590 s | diff 0.000% | OpenSees fiber 0.4490 s
+  T2: NumPy 0.1360 s | OpenSees elastic 0.1360 s | diff 0.000% | OpenSees fiber 0.1324 s
+  T3: NumPy 0.0739 s | OpenSees elastic 0.0739 s | diff 0.000% | OpenSees fiber 0.0716 s
+  Roof disp @100 kN: NumPy 6.414 mm | OpenSees elastic 6.414 mm | diff 0.000%
+  Fiber vs gross-elastic T1: -2.2%

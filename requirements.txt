@@ -1,0 +1,6 @@
+openseespy>=3.5
+opsvis
+numpy
+scipy
+matplotlib
+pandas
