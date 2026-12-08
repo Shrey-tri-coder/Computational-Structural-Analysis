@@ -18,9 +18,9 @@ What it does (one command, ~1-3 min per configuration):
      -> peak inter-storey drift per storey, peak roof displacement,
      peak base shear, hinge locations, cover spalling / core crushing flags.
   5. Repeats everything for a "retrofit" design (bigger, more reinforced columns)
-     so you can report a before/after drift reduction.
+     so the before/after drift reduction can be measured.
   6. Stores every run in a SQLite database (results.db).
-  7. Optionally compares periods with your ETABS model (--etabs T1 T2 T3).
+  7. Optionally compares periods with an ETABS model (--etabs T1 T2 T3).
 
 Units: kN, m, s  (stresses in kPa).
 
@@ -33,9 +33,9 @@ then run:
 
     python seismic_frame_study.py --demo
 runs with a SYNTHETIC record only to check that everything works.
-Do NOT put demo numbers on your resume - they don't come from a real earthquake.
+Demo numbers are only a smoke test: they do not come from a real earthquake.
 
-Edit BASE / RETROFIT below to match the frame you model in ETABS.
+Edit BASE / RETROFIT below to model a different frame.
 """
 import argparse
 import datetime
@@ -50,7 +50,7 @@ import openseespy.opensees as ops
 G = 9.81  # m/s^2
 
 # --------------------------------------------------------------------------
-# FRAME CONFIGURATIONS  (edit these to match your ETABS model)
+# FRAME CONFIGURATIONS  (edit these to model a different frame)
 # --------------------------------------------------------------------------
 BASE = dict(
     name="baseline",
@@ -578,8 +578,8 @@ def main():
 
     con.close()
 
-    # ---------------- RESUME NUMBERS ----------------
-    print("\n" + "=" * 72 + "\nNUMBERS FOR YOUR RESUME (fill the [X] placeholders)\n" + "=" * 72)
+    # ---------------- SUMMARY ----------------
+    print("\n" + "=" * 72 + "\nSUMMARY\n" + "=" * 72)
     if any(r == "SYNTHETIC_DEMO" for r, _, _ in records):
         print("!! DEMO RECORD USED - time-history numbers are NOT from a real earthquake.\n")
     for name, r in results.items():

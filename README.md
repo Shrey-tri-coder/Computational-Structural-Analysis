@@ -31,7 +31,7 @@ No run collapsed. The retrofit also moves the critical storey: under MCE the bas
 
 ![Drift profiles](seismic-retrofit/figures/drift_profiles_zone3.png)
 
-The database holds all 32 runs (2 configurations × 2 hazard levels × [1 pushover + 7 time-histories]), 84 storey-drift rows and 1,344 hinge records: [`results/results.db`](seismic-retrofit/results/results.db). Per-case means: [`summary_time_history_zone3.csv`](seismic-retrofit/results/summary_time_history_zone3.csv).
+The database holds all 32 runs (2 configurations × 2 hazard levels × [1 pushover + 7 time-histories]), 84 storey-drift rows and 1,344 hinge records: [`results/results.db`](seismic-retrofit/results/results.db). Per-case means: [`summary_time_history_zone3.csv`](seismic-retrofit/results/summary_time_history_zone3.csv). The figure and the CSV are rebuilt from the database by [`make_figures.py`](seismic-retrofit/make_figures.py).
 
 ### Verification
 
@@ -52,6 +52,7 @@ cd seismic-retrofit
 python verify_opensees.py                                   # independent check, ~1 min
 python seismic_frame_study.py --demo                        # smoke test with a synthetic record
 python seismic_frame_study.py --zone 0.16 --level MCE --records *.AT2
+python make_figures.py                                      # drift-profile figure + summary CSV from results.db
 ```
 
 Options: `--zone` (IS 1893 Z: 0.10, 0.16, 0.24, 0.36), `--level DBE|MCE`, `--importance`, `--configs baseline retrofit`, `--etabs T1 T2 T3` to compare periods with an ETABS model. Edit `BASE` / `RETROFIT` at the top of the script to model a different frame.
